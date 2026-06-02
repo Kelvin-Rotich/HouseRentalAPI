@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SettleIn | Smart House Rentals</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <header class="navbar">
+        <div class="logo">Settle<span>In</span></div>
+        <nav>
+            <a href="#browse" class="nav-link">Browse Houses</a>
+            <a href="#auth-section" class="nav-link" id="nav-login">Login / Register</a>
+            <a href="#dashboard" class="nav-link btn-primary" id="nav-dash" style="display:none;">Dashboard</a>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Find Your Next Perfect Home</h1>
+            <p>Direct connections between trusted landlords and eager tenants. No hidden fees, no stress.</p>
+            <div class="search-bar">
+                <input type="text" id="search-address" placeholder="Enter neighborhood or city...">
+                <input type="number" id="search-price" placeholder="Max budget (KES)">
+                <button class="btn-search" onclick="filterProperties()">Search</button>
+            </div>
+        </div>
+    </section>
+
+    <main class="container">
+        
+        <section id="auth-section" class="card grid-2">
+            <div class="auth-box">
+                <h2>Welcome Back</h2>
+                <p>Log in to manage your rentals or place a booking.</p>
+                <form id="login-form">
+                    <div class="form-group">
+                        <label>Email Address</label>
+                        <input type="email" id="login-email" required placeholder="name@example.com">
+                    </div>
+                    <div class="form-group">
+                        <label>Password</label>
+                        <input type="password" id="login-password" required placeholder="••••••••">
+                    </div>
+                    <button type="submit" class="btn btn-block">Log In</button>
+                </form>
+            </div>
+
+            <div class="auth-box border-left">
+                <h2>Create Account</h2>
+                <p>Join as a tenant looking for a house, or a landlord listing properties.</p>
+                <form id="register-form">
+                    <div class="form-group">
+                        <label>Full Name</label>
+                        <input type="text" id="reg-name" required placeholder="John Doe">
+                    </div>
+                    <div class="form-group">
+                        <label>Email Address</label>
+                        <input type="email" id="reg-email" required placeholder="name@example.com">
+                    </div>
+                    <div class="form-group">
+                        <label>Password</label>
+                        <input type="password" id="reg-password" required placeholder="Min 6 characters">
+                    </div>
+                    <div class="form-group">
+                        <label>Account Type (Role)</label>
+                        <select id="reg-role">
+                            <option value="Tenant">Tenant (House Hunter)</option>
+                            <option value="Landlord">Landlord / Caretaker</option>
+                        </select>
+                    </div>
+                    <button type="submit" class="btn btn-secondary btn-block">Sign Up</button>
+                </form>
+            </div>
+        </section>
+
+        <section id="browse" class="listings-section">
+            <div class="section-header">
+                <h2>Available Properties</h2>
+                <p>Real-time vacant units matching your criteria.</p>
+            </div>
+            <div class="property-grid" id="property-list">
+                <div class="property-card">
+                    <div class="property-badge">Available</div>
+                    <div class="property-details">
+                        <h3>Cozy 2 Bedroom Apartment</h3>
+                        <p class="location">📍 Kilimani, Nairobi</p>
+                        <p class="description">Spacious rooms with ambient lighting, high-speed WiFi setup, and 24/7 security guarding.</p>
+                        <div class="card-footer">
+                            <span class="price">KES 45,000<small>/mo</small></span>
+                            <button class="btn-sm" onclick="alert('Please login as a Tenant to book!')">Book Now</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="landlord-panel" class="card" style="display: none;">
+            <h2>Landlord Control Center</h2>
+            <p>Upload new real estate properties directly to the public live feed.</p>
+            <hr>
+            <form id="property-form" class="grid-2">
+                <div class="form-group">
+                    <label>Listing Title</label>
+                    <input type="text" id="prop-title" required placeholder="e.g., Luxury Studio Apartment">
+                </div>
+                <div class="form-group">
+                    <label>Exact Physical Address</label>
+                    <input type="text" id="prop-address" required placeholder="e.g., Ngong Road, Nairobi">
+                </div>
+                <div class="form-group">
+                    <label>Monthly Rent Amount (KES)</label>
+                    <input type="number" id="prop-price" required placeholder="e.g., 35000">
+                </div>
+                <div class="form-group">
+                    <label>Description & Amenities</label>
+                    <input type="text" id="prop-desc" placeholder="WiFi, Parking, Balcony included...">
+                </div>
+                <div class="grid-span-2">
+                    <button type="submit" class="btn">Publish Listing</button>
+                </div>
+            </form>
+        </section>
+
+    </main>
+
+    <footer>
+        <p>&copy; 2026 SettleIn Rental Web Services. Built with C# .NET & VS Code.</p>
+    </footer>
+
+    <script src="app.js"></script>
+</body>
+</html>
+
+</body>
+</html>
